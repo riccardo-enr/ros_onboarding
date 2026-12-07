@@ -7,7 +7,11 @@ version = "0.1.0"
 [tasks]
 figs = "python figures/build.py"
 render = { cmd = "latexmk -pdf -interaction=nonstopmode -outdir=build onboarding.tex && cp build/onboarding.pdf docs/", depends-on = ["figs"] }
-docs = "act workflow_dispatch -j convert --bind -P ubuntu-latest=catthehacker/ubuntu:act-latest"
+markdown = "pandoc onboarding.tex -f latex+raw_tex --ascii --lua-filter pandoc/callouts.lua -t gfm -o docs/onboarding.md"
+site = "python pandoc/site.py"
+docs = { depends-on = ["markdown", "site"] }
 
 [dependencies]
 python = ">=3.12"
+pandoc = ">=3.14,<4"
+zensical = ">=0.1.3,<0.2"
