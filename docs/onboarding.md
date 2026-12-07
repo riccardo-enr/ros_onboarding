@@ -15,16 +15,16 @@ your first day.
 Everything below targets these versions. When the group upgrades, change
 this table and check the commands that mention a version.
 
-| Component            | Version                 | Note                                                                                                                                     |
-|:---------------------|:------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------|
-| Ubuntu               | 24.04                   | the only supported Linux; do not install 26.04, even though it is the newest LTS: ROS 2 Jazzy targets 24.04. Check with `lsb_release -a` |
-| ROS 2                | Jazzy                   | docs: [docs.ros.org/en/jazzy](https://docs.ros.org/en/jazzy)                                                                             |
-| PX4 firmware         | 1.17                    | docs: use the page for 1.17                                                                                                              |
-| `px4_msgs`           | branch `release/1.17`   | must match the firmware                                                                                                                  |
-| Gazebo               | Harmonic (`gz`)         | as installed by the PX4 setup script                                                                                                     |
-| Micro XRCE-DDS Agent | as installed in the lab | `MicroXRCEAgent`                                                                                                                         |
-| QGroundControl       | current stable          | ground station                                                                                                                           |
-| Isaac Sim            | ask your supervisor     | see [Isaac Sim](#isaac-sim)                                                                                                              |
+| Component | Version | Note |
+|:---|:---|:---|
+| Ubuntu | 24.04 | the only supported Linux; do not install 26.04, even though it is the newest LTS: ROS 2 Jazzy targets 24.04. Check with `lsb_release -a` |
+| ROS 2 | Jazzy | docs: [docs.ros.org/en/jazzy](https://docs.ros.org/en/jazzy) |
+| PX4 firmware | 1.17 | docs: use the page for 1.17 |
+| `px4_msgs` | branch `release/1.17` | must match the firmware |
+| Gazebo | Harmonic (`gz`) | as installed by the PX4 setup script |
+| Micro XRCE-DDS Agent | as installed in the lab | `MicroXRCEAgent` |
+| QGroundControl | current stable | ground station |
+| Isaac Sim | ask your supervisor | see [Isaac Sim](#isaac-sim) |
 
 # Linux
 
@@ -40,8 +40,8 @@ files live in your home directory, written `~` (for example
 with `/` or `~`. A *relative* path starts from the current directory.
 The path `.` is the current directory and `..` is its parent.
 
-<figure>
-<img src="../figures/fs_tree.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/fs_tree.svg" style="width:80.0%" />
 <figcaption>One directory tree, rooted at <code>/</code>. <code>~</code>
 is your home directory, <code>.</code> the current directory and
 <code>..</code> its parent.</figcaption>
@@ -98,11 +98,11 @@ you must source again, or put the line in `~/.bashrc` (read at the start
 of every bash terminal). A frequent beginner error is &ldquo;command not
 found&rdquo; for `ros2` or `colcon`: you forgot to source.
 
-> [!NOTE]  
+> [!NOTE]
 > If your shell is `zsh`, source the `.zsh` file instead
 > (`/opt/ros/jazzy/setup.zsh`) and put the line in `~/.zshrc`.
 
-> [!TIP]  
+> [!TIP]
 > Put the base ROS 2 setup file (`setup.bash` or `setup.zsh`) in your
 > shell startup file. Source the overlay of your workspace
 > (`install/setup.bash`) only when you work in that workspace
@@ -141,7 +141,7 @@ such as `tmux`.
 The drone carries a small computer. You log in to it over the network
 with SSH.
 
-> [!NOTE]  
+> [!NOTE]
 > The lab drones are already set up. Read this section for background,
 > and use it when you set up new hardware.
 
@@ -198,8 +198,8 @@ The flow is: edit files, `git add` the ones that belong together,
 `git commit` with a message, `git push`. A commit is local until you
 push.
 
-<figure>
-<img src="../figures/git_flow.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/git_flow.svg" style="width:95.0%" />
 <figcaption><code>git add</code> stages, <code>git commit</code> records
 locally, and only <code>git push</code> sends the commits to GitHub.
 <code>git pull</code> brings new commits back.</figcaption>
@@ -225,8 +225,8 @@ git push -u origin feat/12-hover-node  # first push of a new branch
 Branch names start with the type (`feat`, `fix`, `docs`, `chore`) and
 should contain the issue number.
 
-<figure>
-<img src="../figures/git_branches.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/git_branches.svg" style="width:90.0%" />
 <figcaption><code>git switch -c</code> starts a branch off
 <code>main</code>. You commit on it, and a reviewed pull request merges
 it back.</figcaption>
@@ -257,8 +257,8 @@ the file to keep what you want, `git add` it, and `git commit`.
 A project can include another repository inside it. A typical case in a
 PX4 project is the message package:
 
-| Path           | Content                          | Pinned to                                       |
-|:---------------|:---------------------------------|:------------------------------------------------|
+| Path | Content | Pinned to |
+|:---|:---|:---|
 | `src/px4_msgs` | PX4 message definitions (public) | branch `release/1.17` (e.g.&nbsp;tag `v1.17.0`) |
 
 A submodule is pinned to one commit. The parent repo does not store the
@@ -416,8 +416,8 @@ Nodes do not know each other. They only know topic names and types. So a
 simulated sensor and a real sensor can be exchanged without changing the
 controller.
 
-<figure>
-<img src="../figures/ros_graph.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/ros_graph.svg" style="width:90.0%" />
 <figcaption>A ROS 2 graph. Nodes never call each other: they publish to
 and subscribe from named, typed topics. A node can expose parameters
 such as a gain.</figcaption>
@@ -468,8 +468,8 @@ never commit them. The order matters: first source the ROS base install
 Build only what you changed with `--packages-select`; large packages can
 be slow to compile.
 
-<figure>
-<img src="../figures/colcon_ws.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/colcon_ws.svg" style="width:90.0%" />
 <figcaption>Your sources live in <code>src/</code>; colcon creates
 <code>build/</code>, <code>install/</code> and <code>log/</code>. Source
 the underlay, build, then source the overlay.</figcaption>
@@ -495,8 +495,8 @@ Before you use a message field, check its name with
 other&rsquo;s topics by accident, set a different `ROS_DOMAIN_ID` (0 to
 101) in each terminal.
 
-<figure>
-<img src="../figures/web/rqt_graph_turtlesim.png" />
+<figure data-latex-placement="htbp">
+<img src="../figures/web/rqt_graph_turtlesim.png" style="width:80.0%" />
 <figcaption><code>rqt_graph</code> draws the live graph: here the
 turtlesim nodes and the <code>/turtle1/cmd_vel</code> topic. Image: ROS
 2 Documentation (Jazzy), CC BY 4.0.</figcaption>
@@ -547,8 +547,8 @@ like ROS topics but internal to the firmware. PX4 does not run ROS. A
 bridge ([uXRCE-DDS bridge](#the-uxrce-dds-bridge)) copies chosen uORB
 topics to ROS 2.
 
-<figure>
-<img src="../figures/web/pixhawk6c_board.jpg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/web/pixhawk6c_board.jpg" style="width:38.0%" />
 <figcaption>A flight-controller board (Holybro Pixhawk 6C) with its
 ports. PX4 runs on it. Image: PX4 User Guide (Holybro), CC BY
 4.0.</figcaption>
@@ -561,8 +561,8 @@ the rest at a much higher rate. This is why a high-level planner can
 often treat the vehicle as a point mass: the fast inner loops are
 PX4&rsquo;s job.
 
-<figure>
-<img src="../figures/control_loops.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/control_loops.svg" style="width:95.0%" />
 <figcaption>Control hierarchy. Your node sends a setpoint; PX4&#x2019;s
 position, attitude and rate loops, each faster than the last, turn it
 into motor commands. The EKF feeds the state estimate back to the
@@ -593,8 +593,8 @@ Rules for offboard mode, from the PX4 documentation:
 - The official example sends 10 setpoints, then requests the mode
   switch, then arms.
 
-<figure>
-<img src="../figures/offboard_seq.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/offboard_seq.svg" style="width:90.0%" />
 <figcaption>Offboard timeline: stream first, then request offboard mode
 and arm. If the stream drops below about 2&#x2006;Hz, PX4 leaves offboard
 mode.</figcaption>
@@ -634,8 +634,9 @@ simulation). The agent exposes the PX4 topics as ROS 2 topics under the
 prefix `/fmu/`: PX4 output under `/fmu/out/`, input under `/fmu/in/`.
 Start it for the simulator:
 
-<figure>
-<img src="../figures/web/px4_uxrce_dds_architecture.png" />
+<figure data-latex-placement="htbp">
+<img src="../figures/web/px4_uxrce_dds_architecture.png"
+style="width:90.0%" />
 <figcaption>The uXRCE-DDS bridge: the client in PX4 talks to the agent,
 which exposes uORB topics as ROS 2 topics. Image: PX4 User Guide, CC BY
 4.0.</figcaption>
@@ -668,32 +669,33 @@ change the submodule with it, and rebuild with
 PX4 and ROS use different frame conventions, and mixing them up is the
 most common source of bugs.
 
-<figure>
-<img src="../figures/frames.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/frames.svg" style="width:90.0%" />
 <figcaption>World frames seen from above. In ENU the third axis points
 up; in NED it points down. The north and east axes swap places. Body
 frames are FLU (ROS: forward, left, up) and FRD (PX4: forward, right,
 down).</figcaption>
 </figure>
 
-|             | ROS (REP-103)                      | PX4                                   |
-|:------------|:-----------------------------------|:--------------------------------------|
-| World frame | ENU: $x$ East, $y$ North, $z$ Up   | NED: $x$ North, $y$ East, $z$ Down    |
-| Body frame  | FLU: $x$ forward, $y$ left, $z$ up | FRD: $x$ forward, $y$ right, $z$ down |
+|  | ROS (REP-103) | PX4 |
+|:---|:---|:---|
+| World frame | ENU: $`x`$ East, $`y`$ North, $`z`$ Up | NED: $`x`$ North, $`y`$ East, $`z`$ Down |
+| Body frame | FLU: $`x`$ forward, $`y`$ left, $`z`$ up | FRD: $`x`$ forward, $`y`$ right, $`z`$ down |
 
 Consequences:
 
-- Altitude is $-z$ in PX4. Flying 2 m above the ground means $z=-2$ in
-  the `position` of `TrajectorySetpoint` and in
-  `VehicleLocalPosition.z`. A positive $z$ setpoint drives the drone
+- Altitude is $`-z`$ in PX4. Flying 2 m above the ground means $`z=-2`$
+  in the `position` of `TrajectorySetpoint` and in
+  `VehicleLocalPosition.z`. A positive $`z`$ setpoint drives the drone
   into the floor.
 
-- World vectors convert ENU to NED by swapping $x$ and $y$ and negating
-  $z$: $(x_E,y_N,z_U)\mapsto(y_N,x_E,-z_U)$. The PX4 docs describe it as
-  a rotation of $\pi/2$ about $Z$ then $\pi$ about $X$.
+- World vectors convert ENU to NED by swapping $`x`$ and $`y`$ and
+  negating $`z`$: $`(x_E,y_N,z_U)\mapsto(y_N,x_E,-z_U)`$. The PX4 docs
+  describe it as a rotation of $`\pi/2`$ about $`Z`$ then $`\pi`$ about
+  $`X`$.
 
-- Body vectors convert FLU to FRD (and back) by negating $y$ and $z$ (a
-  rotation of $\pi$ about $X$).
+- Body vectors convert FLU to FRD (and back) by negating $`y`$ and $`z`$
+  (a rotation of $`\pi`$ about $`X`$).
 
 - Yaw: PX4 yaw is measured from North, positive clockwise seen from
   above; ROS yaw is measured from East, positive counter-clockwise. A
@@ -704,7 +706,7 @@ The PX4 docs recommend the helper functions in `px4_ros_com`
 node works and convert only at the PX4 boundary. Many ROS nodes use ENU
 internally; the setpoint is then converted to NED just before
 publishing. An acceleration setpoint is a world-frame acceleration, so
-the same $x\leftrightarrow y$, $z\to-z$ rule applies to it.
+the same $`x\leftrightarrow y`$, $`z\to-z`$ rule applies to it.
 
 ## QGroundControl, parameters and safety
 
@@ -716,14 +718,14 @@ example the one that enables the XRCE-DDS client). Change them in QGC
 under *Vehicle Setup -\> Parameters*. Some need a reboot. Never change a
 parameter on the real drone without knowing what it does.
 
-<figure>
-<img src="../figures/web/qgc_fly_view.png" />
+<figure data-latex-placement="htbp">
+<img src="../figures/web/qgc_fly_view.png" style="width:85.0%" />
 <figcaption>QGroundControl fly view: map, flight mode, attitude and
 arming. Image: PX4 User Guide, CC BY 4.0.</figcaption>
 </figure>
 
-<figure>
-<img src="../figures/web/qgc_parameters.png" />
+<figure data-latex-placement="htbp">
+<img src="../figures/web/qgc_parameters.png" style="width:85.0%" />
 <figcaption>QGroundControl parameter editor (<em>Vehicle Setup -&gt;
 Parameters</em>). Image: PX4 User Guide, CC BY 4.0.</figcaption>
 </figure>
@@ -761,8 +763,8 @@ two ways:
   works only with Gazebo Classic and jMAVSim (not with Gazebo `gz`), and
   it is community supported.
 
-<figure>
-<img src="../figures/sitl_pil.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/sitl_pil.svg" style="width:100.0%" />
 <figcaption>SITL runs PX4 as a program next to the simulator. PIL runs
 PX4 on the real flight controller, with its onboard sensors off; the
 simulator replaces them over USB.</figcaption>
@@ -802,8 +804,8 @@ several minutes. Simulated sensor images and point clouds reach ROS 2
 through a Gazebo-ROS bridge (package `ros_gz_bridge`); the topic names
 depend on the model.
 
-<figure>
-<img src="../figures/web/gazebo_x500_sitl.png" />
+<figure data-latex-placement="htbp">
+<img src="../figures/web/gazebo_x500_sitl.png" style="width:85.0%" />
 <figcaption>Gazebo with the x500 quadrotor, as started by
 <code>make px4_sitl gz_x500</code>. Image: PX4 User Guide, CC BY
 4.0.</figcaption>
@@ -811,7 +813,7 @@ depend on the model.
 
 # Isaac Sim
 
-> [!WARNING]  
+> [!WARNING]
 > This section is a first draft. Install steps and examples will be
 > added once the group&rsquo;s Isaac Sim setup is decided.
 
@@ -827,7 +829,7 @@ are Ubuntu 24.04 (22.04 is deprecated), an NVIDIA RTX GPU (minimum
 GeForce RTX 4080, 16 GB VRAM) and 32 GB RAM. GPUs without RT cores do
 not work. Check the requirements page for the version you install.
 
-> [!NOTE]  
+> [!NOTE]
 > Talk to your supervisor before you install it. They will suggest a
 > version, a machine to run it on, and where to start (the ROS 2 bridge,
 > Isaac Lab or PX4 SITL). It is a large install, and the version should
@@ -835,8 +837,8 @@ not work. Check the requirements page for the version you install.
 
 # How it fits together
 
-<figure>
-<img src="../figures/system.svg" />
+<figure data-latex-placement="htbp">
+<img src="../figures/system.svg" style="width:100.0%" />
 <figcaption>Data flow. Grey: the simulator or hardware. White: PX4 and
 its bridge. Red: your ROS 2 nodes. On the real drone, sensors reach your
 perception node through their own ROS 2 driver (an Intel RealSense with
