@@ -18,15 +18,18 @@ near the top of `onboarding.tex`. Bump them there.
 
 ```bash
 pixi run render   # figures, then the PDF into docs/ (needs TeX Live with dvisvgm)
-pixi run docs     # Markdown into docs/, the website into site/ (needs Docker and act)
+pixi run docs     # Markdown into docs/, the website into build/web/site
+pixi run zensical serve -f build/web/zensical.toml   # preview the website (after docs)
 ```
 
-`pixi run docs` runs `.github/workflows/docs.yml` locally with `act`, in the
-`pandoc/core` container. On every push to `main` the same workflow builds the
-website and deploys it to GitHub Pages: one page per section, laid out by
-`pandoc/page.html` and `pandoc/style.css`. The PDF is not built in CI; commit
-`docs/onboarding.pdf` after `pixi run render`. `pandoc/callouts.lua` turns the `note` and `tip`
-boxes into GitHub alerts (Markdown) or styled divs (HTML), and swaps the PDF
+The website is built with [Zensical](https://zensical.org). `pandoc/site.py`
+converts `onboarding.tex` with pandoc, writes one Markdown page per section
+into `build/web/docs`, and builds the site from `pandoc/zensical.toml` (theme,
+site name) plus the generated nav. On every push to `main`,
+`.github/workflows/docs.yml` runs `pixi run site` and deploys the result to
+GitHub Pages. The PDF is not built in CI; commit `docs/onboarding.pdf` after
+`pixi run render`. `pandoc/callouts.lua` turns the `note` and `tip` boxes into
+GitHub alerts (Markdown) or Zensical admonitions (website), and swaps the PDF
 figures for their SVGs.
 
 Figures are standalone TikZ files in `figures/`. `figures/build.py` compiles

@@ -1,6 +1,7 @@
 ---@diagnostic disable: undefined-global
--- Adapts the LaTeX source for html/gfm: note/tip boxes -> GitHub alerts or
--- styled divs, PDF figures -> the SVGs from figures/build.py.
+-- Adapts the LaTeX source for Markdown: note/tip boxes -> GitHub alerts (gfm)
+-- or Zensical admonitions (the JSON that pandoc/site.py splits into pages),
+-- PDF figures -> the SVGs from figures/build.py.
 
 local gfm = FORMAT:match("gfm") ~= nil
 
@@ -17,19 +18,21 @@ local function callout(el)
   end
   local labels = { note = "Note", tip = "Tip", wip = "Work in progress" }
   if not labels[kind] then
-    -- html drops raw LaTeX anyway; \maketitle left in makes chunkedhtml emit an empty page
+    -- site.py writes Markdown with raw LaTeX allowed, so drop leftovers like \maketitle
     return not gfm and {} or nil
   end
   local blocks = pandoc.read(inner, "latex").blocks
   if gfm then
     -- GitHub has no WIP alert; WARNING is its yellow one
     local alert = kind == "wip" and "WARNING" or kind:upper()
-    blocks[1].content:insert(1, pandoc.RawInline("markdown", "[!" .. alert .. "]"))
-    blocks[1].content:insert(2, pandoc.LineBreak())
+    -- the marker must sit alone on the first line; pandoc 3.14 writes LineBreak as a trailing "\"
+    blocks[1].content:insert(1, pandoc.RawInline("markdown", "[!" .. alert .. "]\n"))
     return pandoc.BlockQuote(blocks)
   end
-  blocks:insert(1, pandoc.Para(pandoc.Strong(labels[kind])))
-  return pandoc.Div(blocks, { class = "callout callout-" .. kind })
+  -- md_in_html admonition: Zensical renders the Markdown inside the div
+  local class = kind == "wip" and "warning" or kind
+  blocks:insert(1, pandoc.RawBlock("html", '<p class="admonition-title">' .. labels[kind] .. "</p>"))
+  return pandoc.Div(blocks, { class = "admonition " .. class, markdown = "1" })
 end
 
 local function image(el)
@@ -40,11 +43,8 @@ local function image(el)
   return el
 end
 
--- gfm: pipe tables need no column widths and single-line cells
+-- pipe tables need no column widths and single-line cells
 local function table(el)
-  if not gfm then
-    return nil
-  end
   local specs = el.colspecs
   for i, spec in ipairs(specs) do
     specs[i] = { spec[1], pandoc.ColWidthDefault }
@@ -53,14 +53,15 @@ local function table(el)
   return el:walk({ Para = function(p) return pandoc.Plain(p.content) end })
 end
 
--- gfm: {[} in LaTeX reads as an empty Span, which forces raw HTML
+-- {[} in LaTeX reads as an empty Span, which forces raw HTML
 local function span(el)
-  if gfm and el.identifier == "" and #el.classes == 0 then
+  if el.identifier == "" and #el.classes == 0 then
     return el.content
   end
 end
 
--- gfm: GitHub shows YAML front matter as a table, so put title and abstract in the body
+-- GitHub shows YAML front matter as a table, and site.py drops the metadata,
+-- so put title and abstract in the body
 local function doc(d)
   local title, subtitle = pandoc.List(), pandoc.List()
   local target = title
@@ -70,13 +71,6 @@ local function doc(d)
     else
       target:insert(il)
     end
-  end
-  if not gfm then
-    d.meta.title = pandoc.Inlines(title)
-    if #subtitle > 0 then
-      d.meta.subtitle = pandoc.Inlines(subtitle)
-    end
-    return d
   end
   local head = pandoc.Blocks({ pandoc.Header(1, title) })
   if #subtitle > 0 then

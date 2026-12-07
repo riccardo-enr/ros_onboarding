@@ -1,0 +1,31 @@
+# Zensical config for the website. pandoc/site.py copies it to build/web/,
+# adds the nav (one page per section of onboarding.tex) and builds from there.
+[project]
+site_name = "UAV Research Onboarding"
+site_description = "Linux, Git, ROS 2, PX4 and Gazebo for master's thesis students at Politecnico di Torino"
+site_url = "https://riccardo-enr.github.io/ros_onboarding/"
+repo_url = "https://github.com/riccardo-enr/ros_onboarding"
+repo_name = "riccardo-enr/ros_onboarding"
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
