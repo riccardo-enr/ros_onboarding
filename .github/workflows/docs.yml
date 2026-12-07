@@ -1,45 +1,29 @@
 name: docs
 
-# Run locally: act workflow_dispatch -j convert --bind
-# --bind mounts the repo, so the outputs land in docs/.
+# Builds the Zensical site (pixi run site) and deploys it to GitHub Pages.
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [onboarding.tex, pandoc/**, figures/**, docs/**, .github/workflows/docs.yml]
+    paths: [onboarding.tex, pandoc/**, figures/**, docs/**, pixi.toml, pixi.lock, .github/workflows/docs.yml]
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  convert:
+  build:
     runs-on: ubuntu-latest
-    container: pandoc/core:3.6
-    defaults:
-      run:
-        shell: sh
-    env:
-      PANDOC: pandoc onboarding.tex -f latex+raw_tex --ascii --lua-filter pandoc/callouts.lua
     steps:
-      # Alpine has no glibc node for actions/checkout; act provides the repo itself
       - uses: actions/checkout@v4
-        if: ${{ !env.ACT }}
-      - run: mkdir -p docs
-      - run: $PANDOC -t gfm -o docs/onboarding.md
-      - run: rm -rf site
-      - run: $PANDOC -t chunkedhtml --split-level=1 --toc --toc-depth=2 -N --template pandoc/page.html --css style.css -o site
-      - run: cp pandoc/style.css docs/onboarding.pdf site/
-      # the container runs as root; hand the outputs back to the repo owner
-      - run: chown -R "$(stat -c %u:%g onboarding.tex)" docs site
-      - uses: actions/upload-artifact@v4
-        if: ${{ !env.ACT }}
+      - uses: prefix-dev/setup-pixi@v0.8.1
+      - run: pixi run site
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: site
-          path: site/
+          path: build/web/site
 
   deploy:
-    needs: convert
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -48,12 +32,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: site
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
